@@ -84,12 +84,14 @@ async function getWeatherByCoords(lat, lon) {
         const weatherRes = await fetch(weatherurl);
 
         if (!weatherRes.ok) {
+            lower_container.classList.add("disablelower_container");
             throw new Error("Failed to fetch data Correct City name.");
         }
         const weatherData = await weatherRes.json();
 
         // Step 3: Validate data
         if (!weatherData || !weatherData.current) {
+            lower_container.classList.add("disablelower_container");
             throw new Error("Weather data missing");
         }
 
@@ -102,6 +104,7 @@ async function getWeatherByCoords(lat, lon) {
 
     } catch (error) {
         loader.classList.remove("showloader");
+        lower_container.classList.add("disablelower_container");
         console.log(error);
     }
 
@@ -149,16 +152,6 @@ async function ShowWeather(weathercodei, cloudcoveri, windspeedi, temperaturei, 
 
 
 
-// clear data 
-function clearWeatherData() {
-    location1.innerText = "N/A";
-    sky1.innerText = "";
-    sky_img.innerText = "❌";
-    cloudsnum1.innerText = "--";
-    windspeednum1.innerText = "--";
-    temperature.innerText = "--";
-    humiditynum1.innerText = "--";
-}
 
 
 // api function which will take city name and give us the data
@@ -175,8 +168,8 @@ async function getweatherwithcity(city) {
 
         const cityData = await cityRes.json();
         if (!cityData.results || cityData.results.length == 0) {
-            clearWeatherData();
-            throw new Error(`City "${city}" not found`);
+            lower_container.classList.add("disablelower_container");
+            errormsg.innerText = `City "${city}" not found`;
         }
 
         city = cityData.results[0].name;
@@ -190,21 +183,17 @@ async function getweatherwithcity(city) {
         await getWeatherByCoords(lat, lon);
 
         search_city.value = ""; // clear only if valid
+        lower_container.classList.remove("disablelower_container");
 
     }
     catch (error) {
-        //🧹 Also clear weather data so old data (Borivali) is not visible
-        clearWeatherData();
-        // 🧯 Step 4: Graceful error handling   
         city_error.classList.add("showcity_error");
-        errormsg.innerText = `Failed to fetch data Please Correct City name.`;
-
-
-    } finally {
+        lower_container.classList.add("disablelower_container");
         loader.classList.remove("showloader");
-        lower_container.classList.remove("disablelower_container");
-    }
+        errormsg.innerText = `Failed to fetch data Enter Correct City name.`;
 
+
+    }
 }
 
 
@@ -258,9 +247,9 @@ search_button.addEventListener("click", () => {
 
     // Empty input check
     if (!city) {
-        clearWeatherData();
         city_error.classList.add("showcity_error");
         errormsg.innerText = "Please enter a city name";
+        lower_container.classList.add("disablelower_container");
         return;
     }
 

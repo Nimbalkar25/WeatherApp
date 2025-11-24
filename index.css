@@ -111,7 +111,7 @@ body {
 
 .your-location h2 {
     font-size: 3rem;
-    
+
 
 }
 
@@ -123,7 +123,7 @@ body {
 }
 
 
-.grant-location-container{
+.grant-location-container {
     display: flex;
     width: 100%;
     justify-content: center;
@@ -132,19 +132,19 @@ body {
     gap: 0.5rem;
 }
 
-.grant-location-container h2{
+.grant-location-container h2 {
     color: white;
     font-size: 1.8rem;
     margin: none;
 }
 
-.grant-location-container p{
+.grant-location-container p {
     color: white;
     font-size: 1.2rem;
 
 }
 
-.grant-location-container button{
+.grant-location-container button {
     color: white;
     margin-top: 1rem;
     font-size: 1rem;
@@ -242,6 +242,7 @@ body {
     align-items: center;
 
 }
+
 /* if want to hover search button */
 /* .search-section button:hover {
     border: 1px solid rgba(255, 255, 255, 0.512);
@@ -260,26 +261,28 @@ body {
     gap: 0.2rem;
 }
 
-.loader{
+.loader {
     width: 100%;
     display: flex;
     flex-direction: column;
     margin: none;
 }
-.loader h2{
+
+.loader h2 {
     color: white;
     align-self: center;
     display: flex;
     justify-content: center;
-    padding-left:1.2rem ;
+    padding-left: 1.2rem;
 
 }
 
-.img1{
+.img1 {
     width: 100%;
     display: flex;
     justify-content: center;
 }
+
 .loadimg {
     width: 10rem;
     height: 10rem;
@@ -287,30 +290,26 @@ body {
 
 .ctyError {
     width: 90%;
-    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     position: relative;
     gap: 0.6rem;
     padding: 0.4rem 1rem;
-    /* border: 2px solid black; */
 }
 
-.ctyError  img {
-    position: absolute;
-    top: 0;
-    left: 0.38rem;
-    width: 28px;
-    height: 28px;
+.ctyError img {
+    width: 10rem;
+    height: 10rem;
 }
 
 .ctyError h4 {
-    position: absolute;
-    top: 0.2rem;
-    left: 2.3rem;
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     font-weight: 600;
     color: rgb(255, 55, 0);
     border: none;
 }
+
 .disablelower_container {
     opacity: 0;
     display: none;
@@ -327,7 +326,7 @@ body {
 
 .showcity_error {
     opacity: 1;
-    display: block;
+    display: flex;
 }
 
 .loader {
@@ -340,7 +339,8 @@ body {
     display: block;
 }
 
-.hidelocationaccess{
+.hidelocationaccess {
     opacity: 0;
     display: none;
 }
+
