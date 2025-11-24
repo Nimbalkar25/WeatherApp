@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="assets/favicon.gif" type="image/x-icon">
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <div class="containercard">
+
+            <div class="heading">
+                <h2>WEATHER APP</h2>
+            </div>
+
+            <div class="get-weather">
+                <button class="your-weather" your-weatherbtn>Your Weather</button>
+                <button class="search-weather" search-weatherbtn>Search Weather</button>
+            </div>
+
+            <div class="grant-location-container" accesslocation>
+                <img src="assets/location.png" width="80" height="80" loading="lazy" alt="">
+                <h2>Grant Location Access</h2>
+                <p>Allow access to get weather information</p>
+                <button class="btn"  data_grantAccess>Grant Access</button>
+            </div>
+
+            <div class="searcherror">
+
+                <!-- Search section which will come when we click on search  -->
+                <div class="search-overlay" search_page>
+
+                    <div class="search-section">
+                        <input type="text" placeholder="Search for city..." search-city>
+                        <button search-button>
+                            <img src="assets/search.png" alt="Search">
+                        </button>
+                    </div>
+                </div>
+
+
+                
+                <!-- Now will show City not found when entered city not Valid -->
+
+                <div class="ctyError" city-error>
+                    <img src="assets/not-found.png"  alt="">
+                    <h4 errormsg></h4>
+                </div>
+
+
+
+            </div>
+
+            <!-- loader -->
+            <div class="loader" loader>
+                <div class="img1"><img src="assets/loading.gif" class="loadimg"></div>
+                <h2>Loading...</h2>
+            </div>
+
+            <div class="lower-container" lower-container>
+
+                <div class="your-location">
+                    <h3 location>
+                        Borivali
+                    </h3>
+                    <p sky>
+                        Clouds
+                    </p>
+                    <h2 id="sky_img" alt="" sky-img>
+                        <!-- 🌦️ -->
+                    </h2>
+                    <h4 class="temp" temperature>
+                        <!-- 23.08 &degC; -->
+                    </h4>
+                </div>
+
+                <div class="bottom-container">
+                    <div class="wind" windspeed>
+                        <img src="assets/wind.png" class="image" alt="">
+                        <p>
+                            WINDSPEED
+                        </p>
+                        <p windspeednum>
+                            <!-- 1.54m/s -->
+                        </p>
+                    </div>
+
+                    <div class="humid" humidity>
+                        <img src="assets/humidity.png" class="image" alt="">
+                        <p>
+                            HUMIDITY
+                        </p>
+                        <p humiditynum>
+                            <!-- 38% -->
+
+                        </p>
+                    </div>
+
+                    <div class="cloud" clouds>
+                        <img src="assets/cloud.png" class="image" alt="">
+                        <p>
+                            CLOUDS
+                        </p>
+                        <p cloudsnum>
+                            <!-- 40% -->
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+
+        </div>
+
+
+    </div>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>

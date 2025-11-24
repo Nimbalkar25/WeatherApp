@@ -1,0 +1,346 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+}
+
+.container {
+    height: 100%;
+    width: 100%;
+    background: #2d4e7d;
+    background: linear-gradient(140deg, rgba(45, 78, 125, 1) 0%, rgba(57, 99, 158, 1) 67%, rgba(132, 171, 224, 1) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+
+}
+
+.containercard {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.heading h2 {
+    color: white;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.get-weather {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 11rem;
+}
+
+.get-weather button {
+    width: 7rem;
+    height: 1.8rem;
+    outline: none;
+    border: none;
+    border-radius: 4px;
+    /* Soft corners */
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    /* Smooth click animation */
+    color: rgb(255, 255, 255);
+
+}
+
+.your-weather,
+.search-weather {
+    background-color: transparent;
+}
+
+
+/* Active state style */
+.activeweatherbtn,
+.activesearchbtn {
+    background: rgba(255, 255, 255, 0.308);
+    /* light fog */
+    backdrop-filter: blur(3px);
+
+}
+
+.lower-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.your-location {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+
+}
+
+.your-location h3 {
+    font-size: 1.8rem;
+    font-family: "League Spartan", sans-serif;
+    color: white;
+    font-weight: 700;
+
+}
+
+.your-location p {
+    font-size: 1.3rem;
+    font-family: "League Spartan", sans-serif;
+    color: white;
+    font-weight: 500;
+
+}
+
+.your-location h2 {
+    font-size: 3rem;
+    
+
+}
+
+.your-location h4 {
+    font-size: 2.5rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: white;
+
+}
+
+
+.grant-location-container{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.grant-location-container h2{
+    color: white;
+    font-size: 1.8rem;
+    margin: none;
+}
+
+.grant-location-container p{
+    color: white;
+    font-size: 1.2rem;
+
+}
+
+.grant-location-container button{
+    color: white;
+    margin-top: 1rem;
+    font-size: 1rem;
+    width: 8rem;
+    height: 2rem;
+    border-radius: 4px;
+    outline: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.308);
+
+}
+
+
+
+
+.bottom-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.9rem;
+
+}
+
+.bottom-container div {
+    height: 8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.308);
+    /* light fog */
+    backdrop-filter: blur(3px);
+    font-family: "League Spartan", sans-serif;
+    font-weight: 100;
+    color: white;
+    padding: 1rem;
+}
+
+.bottom-container div img {
+    height: 3rem;
+    width: 3rem;
+}
+
+
+.search-overlay {
+    width: 100%;
+}
+
+.search-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-section input {
+    width: 80%;
+    height: 1.9rem;
+    padding-left: 1rem;
+    border-radius: 8px;
+    outline: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.308);
+    color: white;
+
+    /* caret color is the color  of the blinking line in input */
+    /* caret-color: red;  */
+
+}
+
+.search-section input:focus {
+    border: 1px solid rgba(255, 255, 255, 0.721);
+}
+
+.search-section input::placeholder {
+    display: flex;
+    padding: 2px;
+    color: rgba(255, 255, 255, 0.825);
+
+}
+
+.search-section button {
+    border-radius: 50%;
+    height: 2rem;
+    width: 2rem;
+    background: rgba(255, 255, 255, 0.308);
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+/* if want to hover search button */
+/* .search-section button:hover {
+    border: 1px solid rgba(255, 255, 255, 0.512);
+} */
+
+.search-section button img {
+    height: 1.2rem;
+    width: 1.2rem;
+}
+
+.searcherror {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.loader{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: none;
+}
+.loader h2{
+    color: white;
+    align-self: center;
+    display: flex;
+    justify-content: center;
+    padding-left:1.2rem ;
+
+}
+
+.img1{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.loadimg {
+    width: 10rem;
+    height: 10rem;
+}
+
+.ctyError {
+    width: 90%;
+    display: flex;
+    position: relative;
+    gap: 0.6rem;
+    padding: 0.4rem 1rem;
+    /* border: 2px solid black; */
+}
+
+.ctyError  img {
+    position: absolute;
+    top: 0;
+    left: 0.38rem;
+    width: 28px;
+    height: 28px;
+}
+
+.ctyError h4 {
+    position: absolute;
+    top: 0.2rem;
+    left: 2.3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgb(255, 55, 0);
+    border: none;
+}
+.disablelower_container {
+    opacity: 0;
+    display: none;
+}
+
+.disablesearch_page1 {
+    opacity: 0;
+    display: none;
+}
+
+[city-error] {
+    display: none;
+}
+
+.showcity_error {
+    opacity: 1;
+    display: block;
+}
+
+.loader {
+    opacity: 0;
+    display: none;
+}
+
+.showloader {
+    opacity: 1;
+    display: block;
+}
+
+.hidelocationaccess{
+    opacity: 0;
+    display: none;
+}
